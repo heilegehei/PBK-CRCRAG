@@ -1,0 +1,10 @@
+Comparison,R10,R14
+"Chunking, structural / semantic / fixed",0.5264 / 0.5273 / 0.5394,0.5189 / 0.5310 / 0.5301
+Valid citations (%),100.00 / 96.95 / 77.50,100.00 / 93.26 / 68.06
+"KB organization, unified / split",0.5275 / 0.4882,0.5150 / 0.5111
+"Unified minus split, visit-mean Δ",+0.0393,+0.0039
+"Unified minus split, patient-equal Δ",+0.0465,+0.0413
+"Exact paired p, patient-equal comparison",0.0864,0.1954
+"Corpus scale, 20 / 40 / 60 / 80 / 100%",0.5108 / 0.5437 / 0.5440 / 0.5425 / 0.5300,0.5284 / 0.5326 / 0.5324 / 0.5465 / 0.5226
+"Guardrail, off / on",0.5294 / 0.5301,0.5163 / 0.5169
+"Aggregate violations (%), off / on",0.00 / 0.00,0.00 / 0.00
