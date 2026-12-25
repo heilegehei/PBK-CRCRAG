@@ -1,6 +1,6 @@
 # PBK-CRCRAG
 
-Official benchmark implementation, deterministic oncology–Traditional Chinese Medicine (TCM) clinical safety ruleset, statistical verification utilities, and aggregate de-identified evaluation tables for:
+Official benchmark implementation, deterministic oncology–Traditional Chinese Medicine (TCM) clinical safety ruleset, synthetic schema examples, and aggregate de-identified evaluation tables for:
 
 > **PBK-CRCRAG: Operationalizing Veteran Traditional Chinese Medicine Oncology Heritage for Dynamic Colorectal Cancer Prescribing Through a 15-Paradigm Retrieval Benchmark and Controlled Ablations**
 
@@ -11,7 +11,6 @@ PBK-CRCRAG/
 ├── config/
 │   ├── benchmark_config.yaml           # Unified configuration for 15 RAG paradigms & 4 ablations
 │   └── safety_rules_oncology_crc.json  # Deterministic oncology-TCM colorectal cancer safety ruleset
-├── external_guidelines/                # Clinical guidance digests used in retrieval evaluation
 ├── src/
 │   ├── data_loader.py                  # Patient-disjoint cohort loader and encounter builder
 │   ├── chunking_and_kb.py              # Structural (C-Struct), semantic, and fixed-window chunking
@@ -21,9 +20,11 @@ PBK-CRCRAG/
 │   ├── runner.py                       # Benchmark & controlled engineering ablation runner
 │   └── retrievers/                     # All 15 RAG paradigms (R1–R15) across 6 architectural families
 ├── scripts/
-│   ├── run_synthetic_demo.py           # Offline smoke test on fabricated CRC schema examples
-│   └── verify_statistics.py            # Patient-clustered bootstrap CI, Holm-Bonferroni, paired Wilcoxon
-├── results_summary/                    # Aggregate de-identified evaluation metrics (CSV)
+│   └── run_synthetic_demo.py           # Offline smoke test on fabricated CRC schema examples
+├── results_summary/                    # Aggregate de-identified benchmark & ablation metrics (CSV)
+│   ├── internal_cv5_summary.csv
+│   ├── heldout_validation_summary.csv
+│   └── controlled_ablations_summary.csv
 ├── sample_data/
 │   └── synthetic_toy_cases.jsonl       # Fabricated 3-visit toy CRC dataset illustrating JSONL schema
 ├── requirements.txt
@@ -35,7 +36,6 @@ PBK-CRCRAG/
 ```bash
 pip install -r requirements.txt
 python3 scripts/run_synthetic_demo.py
-python3 scripts/verify_statistics.py
 ```
 
 ## Running the Benchmark on Institutional Data
@@ -49,7 +49,7 @@ python3 scripts/verify_statistics.py
 
 ## Data Governance & Privacy Notice
 
-Raw outpatient medical records and patient-level clinical trajectories from Guang'anmen Hospital, China Academy of Chinese Medical Sciences are **not** included in this public repository due to patient privacy regulations and institutional data governance policies (Ethics Committee Approval No. 2026-196-KY). Only aggregate de-identified evaluation tables (`results_summary/`), deterministic safety rules (`config/safety_rules_oncology_crc.json`), and fabricated synthetic schema examples (`sample_data/synthetic_toy_cases.jsonl`) are distributed publicly.
+Raw outpatient medical records and patient-level clinical trajectories from Guang'anmen Hospital, China Academy of Chinese Medical Sciences are **not** included in this public repository due to patient privacy regulations and institutional data governance policies (Ethics Committee Approval No. 2026-196-KY). Only benchmark source code, deterministic safety rules (`config/safety_rules_oncology_crc.json`), aggregate de-identified evaluation tables (`results_summary/`), and fabricated synthetic schema examples (`sample_data/synthetic_toy_cases.jsonl`) are distributed publicly.
 
 ## License
 

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "scope": "结直肠癌 Option A 基准安全审查",
+  "scope": "结直肠癌纯中医处方边界安全审查",
   "western_drug_blocklist": {
     "severity": "critical",
     "category": "western_drug_overreach",
